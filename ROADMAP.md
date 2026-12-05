@@ -42,7 +42,7 @@ Build order and open decisions for borgeous.
 - [ ] Verify dump completion trailers
 - [ ] Integration: dump → restore into empty server
 
-## Phase 4 — container / Unraid
+## Phase 4 — container
 
 - [ ] Pin Borg 1.4.x in Dockerfile (amd64 + arm64)
 - [ ] `host_root` / chroot for client tools; path translation for excludes
