@@ -38,7 +38,7 @@ jobs:
           make dist VERSION="$VERSION" GOOS=linux GOARCH=amd64
 
       - name: Upload workflow artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: borgeous-${{ github.ref_name }}-linux-amd64
           path: |

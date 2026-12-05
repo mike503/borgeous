@@ -47,7 +47,7 @@ jobs:
         run: make dist GOOS=linux GOARCH=amd64
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: borgeous-linux-amd64
           path: |
