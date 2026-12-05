@@ -2,7 +2,7 @@
 
 Build order and open decisions for borgeous.
 
-## Phase 0 — scaffold (done)
+## Phase 0 - scaffold (done)
 
 - [x] Go module `github.com/mike503/borgeous`
 - [x] CLI stub (`run`, `init`, `check`, `verify`, `daemon`, `validate`, `borg`, `version`)
@@ -13,7 +13,7 @@ Build order and open decisions for borgeous.
 - [x] CI on `main` (test + smoke + linux/amd64 artifacts) and `v*` GitHub Releases
 - [x] Decisions: stderr logging, fixed lock path, `borg` on PATH, no generic hooks, healthcheck command tokens
 
-## Phase 1 — host `run` without databases
+## Phase 1 - host `run` without databases
 
 - [ ] Lock file at `state_dir/borgeous.lock` (no concurrent runs)
 - [ ] Borg env wiring (`BORG_PASSPHRASE` / file / command, `BORG_RSH`, `BORG_BASE_DIR`); passphrase file = raw secret, trim trailing newline
@@ -24,14 +24,14 @@ Build order and open decisions for borgeous.
 - [ ] Healthcheck command with `:id` / `:status` (`started` | `completed` | `failed`)
 - [ ] Integration test: local Borg repo round-trip
 
-## Phase 2 — verify + scheduled checks
+## Phase 2 - verify + scheduled checks
 
 - [ ] Canary file in files archive; `borg extract --stdout` compare
 - [ ] Due `borg check` (repository / archives) from `checks.*.every` + state timestamps
 - [ ] `verify` and `check` commands
 - [ ] Failure aggregation → non-zero exit
 
-## Phase 3 — database dumps
+## Phase 3 - database dumps
 
 - [ ] MariaDB/MySQL three-pass dump → `state_dir/dumps/<instance>/<db>.sql` (0600)
 - [ ] Postgres `pg_dumpall --globals-only` + per-DB `pg_dump`
@@ -42,7 +42,7 @@ Build order and open decisions for borgeous.
 - [ ] Verify dump completion trailers
 - [ ] Integration: dump → restore into empty server
 
-## Phase 4 — container
+## Phase 4 - container
 
 - [ ] Pin Borg 1.4.x in Dockerfile (amd64 + arm64)
 - [ ] `host_root` / chroot for client tools; path translation for excludes
@@ -50,7 +50,7 @@ Build order and open decisions for borgeous.
 - [ ] `daemon` with cron schedule + overlap guard
 - [ ] Same archive paths in host mode and container mode
 
-## Phase 5 — polish
+## Phase 5 - polish
 
 - [ ] linux/arm64 release binaries
 - [ ] Multi-arch container image
@@ -66,7 +66,7 @@ Build order and open decisions for borgeous.
 
 ## Open questions
 
-1. **Cron library** — embed a small cron parser vs `robfig/cron`? (Phase 4)
-2. **Container Borg pin** — exact 1.4.x release + checksums for amd64/arm64
-3. **Phase 1 first host** — which machine/paths? Local-disk Borg repo OK for integration tests?
-4. **Healthcheck command failure** — warn-only vs fail the run?
+1. **Cron library** - embed a small cron parser vs `robfig/cron`? (Phase 4)
+2. **Container Borg pin** - exact 1.4.x release + checksums for amd64/arm64
+3. **Phase 1 first host** - which machine/paths? Local-disk Borg repo OK for integration tests?
+4. **Healthcheck command failure** - warn-only vs fail the run?
