@@ -1,0 +1,82 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Vet
+        run: make vet
+
+      - name: Test
+        run: make test
+
+      - name: Smoke
+        run: make smoke
+
+      - name: Dist
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          make dist VERSION="$VERSION" GOOS=linux GOARCH=amd64
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: borgeous-${{ github.ref_name }}-linux-amd64
+          path: |
+            dist/borgeous-*-linux-amd64
+            dist/borgeous-*-linux-amd64.sha256
+          if-no-files-found: error
+
+      - name: Create GitHub Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          ver="${tag#v}"
+          bin="dist/borgeous-${ver}-linux-amd64"
+          sum="${bin}.sha256"
+          test -f "$bin"
+          test -f "$sum"
+          size_kb=$(du -k "$bin" | cut -f1)
+          notes_file="$(mktemp)"
+          {
+            echo "## borgeous ${tag}"
+            echo
+            echo "Linux amd64 static binary (CGO disabled)."
+            echo
+            echo "- \`borgeous-${ver}-linux-amd64\` (~${size_kb} KiB)"
+            echo "- \`borgeous-${ver}-linux-amd64.sha256\` — SHA-256 checksum"
+            echo
+            echo '```bash'
+            echo "curl -fsSL -o borgeous \"https://github.com/mike503/borgeous/releases/download/${tag}/borgeous-${ver}-linux-amd64\""
+            echo "curl -fsSL -o borgeous.sha256 \"https://github.com/mike503/borgeous/releases/download/${tag}/borgeous-${ver}-linux-amd64.sha256\""
+            echo "sha256sum -c borgeous.sha256"
+            echo "chmod +x borgeous"
+            echo "./borgeous version"
+            echo '```'
+            echo
+            echo "Requires [Borg](https://www.borgbackup.org/) **1.4.x** on \`\$PATH\`."
+          } >"$notes_file"
+          gh release create "$tag" "$bin" "$sum" \
+            --title "$tag" \
+            --notes-file "$notes_file"

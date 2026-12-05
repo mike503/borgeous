@@ -1,0 +1,22 @@
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+/.idea/
+/.vscode/
+*.swp
+*~
+
+# Local runtime / secrets (never commit)
+.env
+passphrase
+**/passphrase
+**/.credentials/
+state/
+config.yml
+!config.example.yml
+compose.yml
+!compose.example.yml
+HANDOFF.md
+input.md

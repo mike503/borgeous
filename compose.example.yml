@@ -1,0 +1,21 @@
+# Example Unraid / Docker Compose deployment.
+# Mount host root read-only; keep config + state writable on the host.
+
+services:
+  borgeous:
+    image: borgeous:latest
+    container_name: borgeous
+    hostname: web1-borgeous
+    command: daemon
+    restart: unless-stopped
+    network_mode: host
+    cap_add: [SYS_CHROOT]
+    security_opt: ["label=disable"]
+    environment:
+      BORGEOUS_HOST_ROOT: /host
+      BORGEOUS_CONFIG: /config/config.yml
+      TZ: America/Los_Angeles
+    volumes:
+      - /:/host:ro
+      - ./config:/config
+      - ./state:/state

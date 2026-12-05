@@ -1,0 +1,54 @@
+# Minimal host example. Copy to ~/.config/borgeous/config.yml (or /config/config.yml
+# in the container) and adjust. Relative paths resolve from this file's directory.
+
+name: web1
+passphrase_file: ./passphrase
+sources:
+  - /etc
+  - /root
+  - /home
+  - /var/spool/cron/crontabs
+  - /var/www
+
+repositories:
+  - label: vault
+    path: ssh://borg0@example.net:9222/./repo
+
+# Optional — uncomment what you need:
+#
+# host_root: /                    # container: set BORGEOUS_HOST_ROOT=/host
+# state_dir: ./state
+# exclude: ["**/node_modules", "/var/cache"]
+# exclude_from: [./excludes]
+# one_file_system: true
+# compression: auto,zstd
+#
+# repositories:
+#   - label: borgbase
+#     path: ssh://user@user.repo.borgbase.com/./repo
+#     ssh_key: ./ssh/id_ed25519
+#   - label: storagebox
+#     path: ssh://user@user.your-storagebox.de:23/./borg/web1
+#     append_only: true
+#
+# retention: {daily: 30, weekly: 4, monthly: 12, yearly: 2}
+#
+# databases:
+#   - name: main
+#     type: mariadb
+#     skip_databases: ["test_*"]
+#     skip_table_data: ["*.sessions"]
+#
+# checks:
+#   repository: {every: 4w}
+#   archives: {every: 8w, last: 1}
+#
+# verify:
+#   every: 1d
+#   canary: true
+#   dumps: true
+#
+# schedule: "30 3 * * *"          # daemon mode only
+#
+# healthcheck: 'curl -sS -o /dev/null "https://example.com/report/:id/:status"'
+#   # :id = run id; :status = started | completed | failed
