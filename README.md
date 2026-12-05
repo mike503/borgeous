@@ -43,7 +43,7 @@ chmod +x borgeous
 sudo install -m 755 borgeous /usr/local/bin/borgeous
 ```
 
-CI builds on `master` also upload the same artifact shape as a workflow artifact (not a GitHub Release).
+CI builds on `main` also upload the same artifact shape as a workflow artifact (not a GitHub Release).
 
 ### From source
 
@@ -114,7 +114,7 @@ See [config.example.yml](config.example.yml) and [ROADMAP.md](ROADMAP.md). Compo
 
 | Trigger | Tests | Output |
 |---------|-------|--------|
-| Push / PR to `master` | required | Workflow artifact `borgeous-linux-amd64` |
+| Push / PR to `main` | required | Workflow artifact `borgeous-linux-amd64` |
 | Tag `v*` (semver, e.g. `v0.1.0`) | required | [GitHub Release](https://github.com/mike503/borgeous/releases) + same binary/checksum |
 
 ```bash

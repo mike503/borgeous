@@ -10,7 +10,7 @@ Build order and open decisions for borgeous.
 - [x] Unit tests for config + dump pattern helpers
 - [x] Example config, Compose, Dockerfile stub, Makefile, README
 - [x] MIT license; public GitHub repo
-- [x] CI (test + smoke + linux/amd64 artifacts) and `v*` GitHub Releases
+- [x] CI on `main` (test + smoke + linux/amd64 artifacts) and `v*` GitHub Releases
 - [x] Decisions: stderr logging, fixed lock path, `borg` on PATH, no generic hooks, healthcheck command tokens
 
 ## Phase 1 — host `run` without databases
