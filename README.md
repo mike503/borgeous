@@ -5,13 +5,13 @@
 
 Opinionated Borg backup wrapper. One static Go binary, one `config.yml`, Borg 1.4.x does the heavy lifting.
 
-Built as a smaller alternative to [borgmatic](https://torsion.org/borgmatic/): fewer knobs, stable config shape, same binary on the host and in a container (Unraid-friendly).
+Built as a smaller alternative to [borgmatic](https://torsion.org/borgmatic/): fewer knobs, stable config shape, same binary on the host or in a container.
 
 > **Status:** early scaffold. `validate` and config parsing work; `run` / dumps / daemon / verify are stubs. See [ROADMAP.md](ROADMAP.md).
 
 ## Why
 
-borgmatic is powerful but heavy: huge option surface, config format churn, and install paths that differ across pip / distro packages / containers. borgeous targets a handful of Linux hosts (own gear + a few favor customers) with:
+borgmatic is powerful but heavy: huge option surface, config format churn, and install paths that differ across pip / distro packages / containers. All we really want is something simple and an easier universal lift:
 
 - One Go static binary + Borg standalone (no host Python)
 - Simple YAML; unknown keys are rejected
